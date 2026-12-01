@@ -1,7 +1,24 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "D:\\Dev\\Unibo\\A3S1\\Progetti\\INUM\\ProgettoIUM\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{90CF18BE-437A-4804-9E85-213B3EBFA1C5}|frontend\\frontend.csproj|d:\\dev\\unibo\\a3s1\\progetti\\inum\\progettoium\\frontend\\areas\\example\\users\\indexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90CF18BE-437A-4804-9E85-213B3EBFA1C5}|frontend\\frontend.csproj|solutionrelative:frontend\\areas\\example\\users\\indexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90CF18BE-437A-4804-9E85-213B3EBFA1C5}|frontend\\frontend.csproj|d:\\dev\\unibo\\a3s1\\progetti\\inum\\progettoium\\frontend\\features\\login\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90CF18BE-437A-4804-9E85-213B3EBFA1C5}|frontend\\frontend.csproj|solutionrelative:frontend\\features\\login\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90CF18BE-437A-4804-9E85-213B3EBFA1C5}|frontend\\frontend.csproj|d:\\dev\\unibo\\a3s1\\progetti\\inum\\progettoium\\frontend\\areas\\example\\users\\editviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90CF18BE-437A-4804-9E85-213B3EBFA1C5}|frontend\\frontend.csproj|solutionrelative:frontend\\areas\\example\\users\\editviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90CF18BE-437A-4804-9E85-213B3EBFA1C5}|frontend\\frontend.csproj|d:\\dev\\unibo\\a3s1\\progetti\\inum\\progettoium\\frontend\\frontend.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{90CF18BE-437A-4804-9E85-213B3EBFA1C5}|frontend\\frontend.csproj|solutionrelative:frontend\\frontend.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +26,63 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IndexViewModel.cs",
+              "DocumentMoniker": "D:\\Dev\\Unibo\\A3S1\\Progetti\\INUM\\ProgettoIUM\\frontend\\Areas\\Example\\Users\\IndexViewModel.cs",
+              "RelativeDocumentMoniker": "frontend\\Areas\\Example\\Users\\IndexViewModel.cs",
+              "ToolTip": "D:\\Dev\\Unibo\\A3S1\\Progetti\\INUM\\ProgettoIUM\\frontend\\Areas\\Example\\Users\\IndexViewModel.cs",
+              "RelativeToolTip": "frontend\\Areas\\Example\\Users\\IndexViewModel.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T13:19:45.001Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LoginController.cs",
+              "DocumentMoniker": "D:\\Dev\\Unibo\\A3S1\\Progetti\\INUM\\ProgettoIUM\\frontend\\Features\\Login\\LoginController.cs",
+              "RelativeDocumentMoniker": "frontend\\Features\\Login\\LoginController.cs",
+              "ToolTip": "D:\\Dev\\Unibo\\A3S1\\Progetti\\INUM\\ProgettoIUM\\frontend\\Features\\Login\\LoginController.cs",
+              "RelativeToolTip": "frontend\\Features\\Login\\LoginController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T13:19:27.914Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EditViewModel.cs",
+              "DocumentMoniker": "D:\\Dev\\Unibo\\A3S1\\Progetti\\INUM\\ProgettoIUM\\frontend\\Areas\\Example\\Users\\EditViewModel.cs",
+              "RelativeDocumentMoniker": "frontend\\Areas\\Example\\Users\\EditViewModel.cs",
+              "ToolTip": "D:\\Dev\\Unibo\\A3S1\\Progetti\\INUM\\ProgettoIUM\\frontend\\Areas\\Example\\Users\\EditViewModel.cs",
+              "RelativeToolTip": "frontend\\Areas\\Example\\Users\\EditViewModel.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAMAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T13:17:34.811Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "frontend",
+              "DocumentMoniker": "D:\\Dev\\Unibo\\A3S1\\Progetti\\INUM\\ProgettoIUM\\frontend\\frontend.csproj",
+              "RelativeDocumentMoniker": "frontend\\frontend.csproj",
+              "ToolTip": "D:\\Dev\\Unibo\\A3S1\\Progetti\\INUM\\ProgettoIUM\\frontend\\frontend.csproj",
+              "RelativeToolTip": "frontend\\frontend.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-01T13:16:37.724Z",
+              "EditorCaption": ""
             }
           ]
         }

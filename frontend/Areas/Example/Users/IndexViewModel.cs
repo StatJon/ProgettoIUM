@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
-using Template.Services.Shared;
+using backend.Services.Shared;
 
 namespace frontend.Areas.Example.Users
 {
@@ -34,7 +34,7 @@ namespace frontend.Areas.Example.Users
             return new UsersIndexQuery
             {
                 Filter = Filter,
-                Paging = new Template.Infrastructure.Paging
+                Paging = new backend.Infrastructure.Paging
                 {
                     OrderBy = OrderBy,
                     OrderByDescending = OrderByDescending,

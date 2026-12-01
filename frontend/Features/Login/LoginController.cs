@@ -7,8 +7,8 @@ using System;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using Template.Infrastructure;
-using Template.Services.Shared;
+using backend.Infrastructure;
+using backend.Services.Shared;
 
 namespace frontend.Features.Login
 {

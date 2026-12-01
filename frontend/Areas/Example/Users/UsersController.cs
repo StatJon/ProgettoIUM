@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using System;
 using System.Threading.Tasks;
-using Template.Services.Shared;
+using backend.Services.Shared;
 
 namespace frontend.Areas.Example.Users
 {

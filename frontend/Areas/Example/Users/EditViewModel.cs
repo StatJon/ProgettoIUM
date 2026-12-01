@@ -1,7 +1,7 @@
 ﻿using frontend.Infrastructure;
 using System;
 using System.ComponentModel.DataAnnotations;
-using Template.Services.Shared;
+using backend.Services.Shared;
 
 namespace frontend.Areas.Example.Users
 {

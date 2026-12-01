@@ -1,6 +1,6 @@
 ﻿using frontend.SignalR;
 using Microsoft.Extensions.DependencyInjection;
-using Template.Services.Shared;
+using backend.Services.Shared;
 
 namespace frontend
 {
