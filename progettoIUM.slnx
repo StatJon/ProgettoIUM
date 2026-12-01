@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="frontend/frontend.csproj" />
+  <Project Path="backend/backend.csproj" />
+</Solution>
