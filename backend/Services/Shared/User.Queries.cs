@@ -40,10 +40,12 @@ namespace backend.Services.Shared
 
         public class User
         {
-            public Guid Id { get; set; }
-            public string Email { get; set; }
-            public string FirstName { get; set; }
-            public string LastName { get; set; }
+        public Guid Id { get; set; }
+        public string Mail { get; set; }
+        public string Password { get; set; }
+        public string FistName { get; set; }
+        public string LastName { get; set; }
+        public string Role { get; set; }
         }
     }
 
@@ -55,10 +57,11 @@ namespace backend.Services.Shared
     public class UserDetailDTO
     {
         public Guid Id { get; set; }
-        public string Email { get; set; }
-        public string FirstName { get; set; }
+        public string Mail { get; set; }
+        public string Password { get; set; }
+        public string FistName { get; set; }
         public string LastName { get; set; }
-        public string NickName { get; set; }
+        public string Role { get; set; }
     }
 
     public class CheckLoginCredentialsQuery
@@ -119,9 +122,11 @@ namespace backend.Services.Shared
                     .Select(x => new UsersIndexDTO.User
                     {
                         Id = x.Id,
-                        Email = x.Email,
+                        Mail = x.Mail,
+                        Password = x.Password,
                         FirstName = x.FirstName,
-                        LastName = x.LastName
+                        LastName = x.LastName,
+                        Role = x.Role,
                     })
                     .ToArrayAsync(),
                 Count = await queryable.CountAsync()
@@ -140,10 +145,11 @@ namespace backend.Services.Shared
                 .Select(x => new UserDetailDTO
                 {
                     Id = x.Id,
-                    Email = x.Email,
+                    Mail = x.Mail,
+                    Password = x.Password,
                     FirstName = x.FirstName,
                     LastName = x.LastName,
-                    NickName = x.NickName
+                    Role = x.Role,
                 })
                 .FirstOrDefaultAsync();
         }
@@ -166,10 +172,11 @@ namespace backend.Services.Shared
             return new UserDetailDTO
             {
                 Id = user.Id,
-                Email = user.Email,
+                Mail = user.Mail,
+                Password = user.Password,
                 FirstName = user.FirstName,
                 LastName = user.LastName,
-                NickName = user.NickName
+                Role = user.Role,
             };
         }
     }

@@ -5,7 +5,7 @@ using backend.Services.Shared;
 
 namespace frontend.Areas.Example.Users
 {
-    [TypeScriptModule("Example.Users.Server")]
+    [TypeScriptModule("Employees")]
     public class EditViewModel
     {
         public EditViewModel()
