@@ -2,7 +2,7 @@
 
 namespace frontend.Areas.Configurations.Reservations
 {
-    public class HomeController : Controller
+    public class ReservationsController : Controller
     {
         public IActionResult Index()
         {

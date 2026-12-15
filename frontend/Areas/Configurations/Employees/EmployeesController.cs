@@ -2,7 +2,7 @@
 
 namespace frontend.Areas.Configurations.Employees
 {
-    public class HomeController : Controller
+    public class EmployeesController : Controller
     {
         public IActionResult Index()
         {

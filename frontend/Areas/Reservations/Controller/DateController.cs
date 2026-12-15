@@ -1,12 +1,16 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System;
 
-namespace frontend.Areas.Reservations.Controller
+namespace frontend.Areas.Reservations
 {
-    public class HomeController : Controller
+    public class DateController : Controller
     {
-        public IActionResult Index()
+        [HttpGet]
+        public IActionResult Index(IndexViewModel model )
         {
-            return View();
+            // TODO carica
+
+            return View(model);
         }
     }
 }

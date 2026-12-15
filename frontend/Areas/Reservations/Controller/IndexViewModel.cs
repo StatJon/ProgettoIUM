@@ -1,12 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System;
 
-namespace frontend.Areas.Reservations.Controller
+namespace frontend.Areas.Reservations
 {
-    public class HomeController : Controller
+    public class IndexViewModel
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
+        public DateOnly? Date { get; set; }
+
+        [Flags]
+        public enum ResourceType { desk = 1, vehicle = 2, room = 4}
+
+        public ResourceType? Resources { get; set; }
     }
 }
