@@ -1,12 +1,102 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using frontend.Infrastructure;
+using frontend.SignalR;
+using frontend.SignalR.Hubs.Events;
+using Microsoft.Extensions.Localization;
+using System;
+using System.Threading.Tasks;
+using backend.Services.Shared;
 
 namespace frontend.Areas.Configurations.Employees
 {
-    public class EmployeesController : Controller
+    [Area("Employees")]
+    public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly SharedService _sharedService;
+        private readonly IPublishDomainEvents _publisher;
+        private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
+        public HomeController(SharedService sharedService, IPublishDomainEvents publisher, IStringLocalizer<SharedResource> sharedLocalizer)
         {
-            return View();
+            _sharedService = sharedService;
+            _publisher = publisher;
+            _sharedLocalizer = sharedLocalizer;
+
+            ModelUnbinderHelpers.ModelUnbinders.Add(typeof(IndexViewModel), new SimplePropertyModelUnbinder());
+        }
+
+        [HttpGet]
+         public virtual async Task<IActionResult> Index(IndexViewModel model)
+        {
+            var users = await _sharedService.Query(model.ToUsersIndexQuery());
+            model.SetUsers(users);
+
+            return View(model);
+        }
+
+        [HttpGet]
+        public virtual IActionResult New()
+        {
+            return RedirectToAction(Actions.Edit());
+        }
+
+        [HttpGet]
+        public virtual async Task<IActionResult> Edit(Guid? id)
+        {
+            var model = new EditViewModel();
+
+            if (id.HasValue)
+            {
+                model.SetUser(await _sharedService.Query(new UserDetailQuery
+                {
+                    Id = id.Value,
+                }));
+            }
+
+
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public virtual async Task<IActionResult> Edit(EditViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    model.Id = await _sharedService.Handle(model.ToAddOrUpdateUserCommand());
+
+                    Alerts.AddSuccess(this, "Informazioni aggiornate");
+
+                    // Lancio di un evento SignalR
+                    await _publisher.Publish(new NewMessageEvent
+                    {
+                        IdGroup = model.Id.Value,
+                        IdUser = model.Id.Value,
+                        IdMessage = Guid.NewGuid()
+                    });
+                }
+                catch (Exception e)
+                {
+                    ModelState.AddModelError(string.Empty, e.Message);
+                }
+            }
+
+            if (ModelState.IsValid == false)
+            {
+                Alerts.AddError(this, "Errore in aggiornamento");
+            }
+
+            return RedirectToAction(Actions.Edit(model.Id));
+        }
+
+        [HttpPost]
+        public virtual async Task<IActionResult> Delete(Guid id)
+        {
+            // Query per eliminare utente
+            Alerts.AddSuccess(this, "Utente cancellato");
+
+            return RedirectToAction(Actions.Index());
         }
     }
 }
