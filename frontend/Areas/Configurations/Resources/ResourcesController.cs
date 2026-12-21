@@ -4,7 +4,7 @@ namespace frontend.Areas.Configurations.Resources
 {
     public partial class ResourcesController : Controller
     {
-        public partial IActionResult Index()
+        public virtual IActionResult Index()
         {
             return View();
         }

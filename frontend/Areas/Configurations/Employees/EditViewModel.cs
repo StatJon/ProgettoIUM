@@ -3,7 +3,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using backend.Services.Shared;
 
-namespace frontend.Areas.Example.Users
+namespace frontend.Areas.Configurations.Employees
 {
     [TypeScriptModule("Employees")]
     public class EditViewModel
@@ -47,7 +47,7 @@ namespace frontend.Areas.Example.Users
             {
                 Id = Id,
                 Mail = Mail,
-                Password = Password,
+                //Password = Password,
                 FirstName = FirstName,
                 LastName = LastName,
                 Role = Role

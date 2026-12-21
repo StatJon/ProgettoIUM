@@ -6,7 +6,7 @@ namespace frontend.Areas.Reservations
     public partial class DateController : Controller
     {
         [HttpGet]
-        public partial IActionResult Index(IndexViewModel model )
+        public virtual IActionResult Index(IndexViewModel model )
         {
             // TODO carica
 
