@@ -32,7 +32,7 @@ namespace frontend.Features.Login
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier, utente.Id.ToString()),
-                new Claim(ClaimTypes.Mail, utente.Mail)
+                new Claim(ClaimTypes.Email, utente.Email)
             };
 
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -77,7 +77,7 @@ namespace frontend.Features.Login
                 {
                     var utente = await _sharedService.Query(new CheckLoginCredentialsQuery
                     {
-                        Mail = model.Mail,
+                        Email = model.Email,
                         Password = model.Password,
                     });
 

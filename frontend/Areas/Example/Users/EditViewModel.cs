@@ -19,6 +19,8 @@ namespace frontend.Areas.Example.Users
         public string FirstName { get; set; }
         [Display(Name = "Cognome")]
         public string LastName { get; set; }
+        [Display(Name = "Nickname")]
+        public string NickName { get; set; }
 
         public string ToJson()
         {
@@ -33,6 +35,7 @@ namespace frontend.Areas.Example.Users
                 Email = userDetailDTO.Email;
                 FirstName = userDetailDTO.FirstName;
                 LastName = userDetailDTO.LastName;
+                NickName = userDetailDTO.NickName;
             }
         }
 
@@ -44,6 +47,7 @@ namespace frontend.Areas.Example.Users
                 Email = Email,
                 FirstName = FirstName,
                 LastName = LastName,
+                NickName = NickName
             };
         }
     }

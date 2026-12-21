@@ -13,7 +13,7 @@ namespace frontend.Areas.Example.Users
     {
         public IndexViewModel()
         {
-            OrderBy = nameof(UserIndexViewModel.Mail);
+            OrderBy = nameof(UserIndexViewModel.Email);
             OrderByDescending = false;
             Users = Array.Empty<UserIndexViewModel>();
         }
@@ -61,17 +61,14 @@ namespace frontend.Areas.Example.Users
         public UserIndexViewModel(UsersIndexDTO.User userIndexDTO)
         {
             this.Id = userIndexDTO.Id;
-            this.Mail = userIndexDTO.Mail;
+            this.Email = userIndexDTO.Email;
             this.FirstName = userIndexDTO.FirstName;
             this.LastName = userIndexDTO.LastName;
-            this.Role = userIndexDTO.Role;
         }
 
         public Guid Id { get; set; }
-        public string Mail { get; set; }
+        public string Email { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
-        public string Role { get; set; }
-
     }
 }

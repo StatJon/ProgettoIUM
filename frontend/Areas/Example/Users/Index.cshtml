@@ -55,8 +55,8 @@
                     <thead>
                         <tr>
                             <th>
-                                <a href="javascript:utilities.navigateUrlWithoutHystory('@(Model.OrderbyUrl(Url, r => r.Mail))')">
-                                    @ModelLocalizer["Mail"]&nbsp;<span class="@Model.OrderbyCss(Context, r => r.Mail)"></span>
+                                <a href="javascript:utilities.navigateUrlWithoutHystory('@(Model.OrderbyUrl(Url, r => r.Email))')">
+                                    @ModelLocalizer["Email"]&nbsp;<span class="@Model.OrderbyCss(Context, r => r.Email)"></span>
                                 </a>
                             </th>
                             <th>
@@ -82,9 +82,9 @@
                         {
                             @foreach (var user in Model.Users)
                             {
-                                <tr class="onit-table-row-link" onclick="javascript:utilities.navigateUrlExcludeOnitNotNavigate('@Url.Action(MVC.Example.Users.Edit(user.Id))')" title="@ModelLocalizer["Modifica utente"] @user.Mail">
+                                <tr class="onit-table-row-link" onclick="javascript:utilities.navigateUrlExcludeOnitNotNavigate('@Url.Action(MVC.Example.Users.Edit(user.Id))')" title="@ModelLocalizer["Modifica utente"] @user.Email">
                                     <td scope="row" class="text-nowrap">
-                                        @user.Mail
+                                        @user.Email
                                     </td>
                                     <td class="text-nowrap">
                                         @user.FirstName

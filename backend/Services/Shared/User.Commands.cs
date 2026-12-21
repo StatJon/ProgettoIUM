@@ -8,11 +8,10 @@ namespace backend.Services.Shared
     public class AddOrUpdateUserCommand
     {
         public Guid? Id { get; set; }
-        public string Mail { get; set; }
+        public string Email { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string NickName { get; set; }
-        public string Role { get; set; } 
     }
 
     public partial class SharedService
@@ -27,7 +26,7 @@ namespace backend.Services.Shared
             {
                 user = new User
                 {
-                    Mail = cmd.Mail,
+                    Email = cmd.Email,
                 };
                 _dbContext.Users.Add(user);
             }
