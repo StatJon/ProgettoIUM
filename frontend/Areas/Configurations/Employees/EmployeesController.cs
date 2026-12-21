@@ -10,7 +10,7 @@ using backend.Services.Shared;
 namespace frontend.Areas.Configurations.Employees
 {
     [Area("Employees")]
-    public class HomeController : Controller
+    public partial class HomeController : Controller
     {
         private readonly SharedService _sharedService;
         private readonly IPublishDomainEvents _publisher;

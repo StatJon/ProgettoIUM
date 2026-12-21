@@ -3,10 +3,10 @@ using System;
 
 namespace frontend.Areas.Reservations
 {
-    public class DateController : Controller
+    public partial class DateController : Controller
     {
         [HttpGet]
-        public IActionResult Index(IndexViewModel model )
+        public partial IActionResult Index(IndexViewModel model )
         {
             // TODO carica
 

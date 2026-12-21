@@ -2,9 +2,9 @@
 
 namespace frontend.Areas.Configurations.Resources
 {
-    public class ResourcesController : Controller
+    public partial class ResourcesController : Controller
     {
-        public IActionResult Index()
+        public partial IActionResult Index()
         {
             return View();
         }
