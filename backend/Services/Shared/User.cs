@@ -12,13 +12,13 @@ namespace backend.Services.Shared
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public Guid Id { get; set; }
 
-        public string Email { get; set; }
+        public string Mail { get; set; }
         public string Password { get; set; }
 
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string NickName { get; set; }
-
+        public string Role { get; set; } 
         /// <summary>
         /// Checks if password passed as parameter matches with the Password of the current user
         /// </summary>

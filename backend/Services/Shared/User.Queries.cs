@@ -23,7 +23,7 @@ namespace backend.Services.Shared
             public Guid Id { get; set; }
             public string Mail { get; set; }
             public string Password { get; set; }
-            public string FistName { get; set; }
+            public string FirstName { get; set; }
             public string LastName { get; set; }
             public string Role { get; set; }
         }
@@ -47,7 +47,7 @@ namespace backend.Services.Shared
         public Guid Id { get; set; }
         public string Mail { get; set; }
         public string Password { get; set; }
-        public string FistName { get; set; }
+        public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Role { get; set; }
         }
@@ -63,7 +63,7 @@ namespace backend.Services.Shared
         public Guid Id { get; set; }
         public string Mail { get; set; }
         public string Password { get; set; }
-        public string FistName { get; set; }
+        public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Role { get; set; }
     }
@@ -88,7 +88,7 @@ namespace backend.Services.Shared
 
             if (string.IsNullOrWhiteSpace(qry.Filter) == false)
             {
-                queryable = queryable.Where(x => x.Email.Contains(qry.Filter, StringComparison.OrdinalIgnoreCase));
+                queryable = queryable.Where(x => x.Mail.Contains(qry.Filter, StringComparison.OrdinalIgnoreCase));
             }
 
             return new UsersSelectDTO
@@ -116,7 +116,7 @@ namespace backend.Services.Shared
 
             if (string.IsNullOrWhiteSpace(qry.Filter) == false)
             {
-                queryable = queryable.Where(x => x.Email.Contains(qry.Filter, StringComparison.OrdinalIgnoreCase));
+                queryable = queryable.Where(x => x.Mail.Contains(qry.Filter, StringComparison.OrdinalIgnoreCase));
             }
 
             return new UsersIndexDTO
@@ -171,7 +171,7 @@ namespace backend.Services.Shared
                 .FirstOrDefaultAsync();
 
             if (user == null || user.IsMatchWithPassword(qry.Password) == false)
-                throw new LoginException("Email o password errate");
+                throw new LoginException("Mail o password errate");
 
             return new UserDetailDTO
             {
