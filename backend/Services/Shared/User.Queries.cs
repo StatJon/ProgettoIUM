@@ -21,7 +21,11 @@ namespace backend.Services.Shared
         public class User
         {
             public Guid Id { get; set; }
-            public string Email { get; set; }
+            public string Mail { get; set; }
+            public string Password { get; set; }
+            public string FistName { get; set; }
+            public string LastName { get; set; }
+            public string Role { get; set; }
         }
     }
 
@@ -66,7 +70,7 @@ namespace backend.Services.Shared
 
     public class CheckLoginCredentialsQuery
     {
-        public string Email { get; set; }
+        public string Mail { get; set; }
         public string Password { get; set; }
     }
 
@@ -93,7 +97,7 @@ namespace backend.Services.Shared
                 .Select(x => new UsersSelectDTO.User
                 {
                     Id = x.Id,
-                    Email = x.Email
+                    Mail = x.Mail
                 })
                 .ToArrayAsync(),
                 Count = await queryable.CountAsync(),
@@ -163,7 +167,7 @@ namespace backend.Services.Shared
         public async Task<UserDetailDTO> Query(CheckLoginCredentialsQuery qry)
         {
             var user = await _dbContext.Users
-                .Where(x => x.Email == qry.Email)
+                .Where(x => x.Mail == qry.Mail)
                 .FirstOrDefaultAsync();
 
             if (user == null || user.IsMatchWithPassword(qry.Password) == false)
