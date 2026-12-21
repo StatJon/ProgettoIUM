@@ -23,6 +23,17 @@
                     <i class="fa-solid fa-bars"></i>
                 </button>
                 <div class="collapse navbar-collapse flex-wrap" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Prenotazioni" asp-action="Index">Prenotazioni</a>
+                        </li>
+                         <li class="nav-item">
+                            <a class="nav-link" asp-controller="Employees" asp-action="Index">Employees</a>
+                        </li>
+                         <li class="nav-item">
+                            <a class="nav-link" asp-controller="Resources" asp-action="Index">Risorse</a>
+                        </li>
+                    </ul>
                     <ul class="nav navbar-nav ms-auto onit-page-menu-user">
                         @if (identitaCorrente != null)
                         {

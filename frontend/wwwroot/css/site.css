@@ -11904,4 +11904,17 @@ textarea.form-control-lg {
   .d-print-none {
     display: none !important;
   }
+
+  .onit-page-menu {
+    background-color: #8B634B !important; 
+}
+
+.onit-page-menu .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+.onit-page-menu .nav-link:hover {
+    text-decoration: underline;
+}
 }
