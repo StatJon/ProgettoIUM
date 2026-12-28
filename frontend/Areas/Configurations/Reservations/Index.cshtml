@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Gestione Prenotazioni";
+}
+
+@section pageTitle {
+    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-title">
+        <a class="navbar-brand">
+            @ViewData["Title"]
+        </a>
+    </nav>
+}
+
+@section pageSubtitle {
+    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-subtitle">
+        <form class="onit-form-search" method="get" autocomplete="off">
+            <div class="row align-items-end">
+                <div class="col-sm-auto onit-form-search-col-auto-2x">
+                    <label for="filter" class="form-label mb-1">Cerca</label>
+                    <div class="input-group onit-input-group-union">
+                        <span class="input-group-text"><i class="fa-solid fa-fw fa-magnifying-glass"></i></span>
+                        <input id="filter" name="filter" class="form-control" placeholder="Dipendente o risorsa..." />
+                    </div>
+                </div>
+                <div class="col-sm-auto">
+                    <label for="dateFilter" class="form-label mb-1">Data</label>
+                    <input type="date" id="dateFilter" name="date" class="form-control" />
+                </div>
+                <div class="col-sm-auto pt-2">
+                    <button class="btn btn-primary" type="submit">Cerca</button>
+                </div>
+            </div>
+        </form>
+    </nav>
+}
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-12 p-0">
+            <table class="table table-hover table-sm table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Fascia Oraria</th>
+                        <th>Risorsa</th>
+                        <th>Dipendente</th>
+                        <th class="text-end">Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Esempio statico: da sostituire con @foreach quando il backend fornirà i dati -->
+                    <tr>
+                        <td>10/06/2026</td>
+                        <td>09:00 - 11:00</td>
+                        <td>Sala Riunioni A</td>
+                        <td>Mario Rossi</td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-sm btn-outline-danger" title="Elimina prenotazione">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
