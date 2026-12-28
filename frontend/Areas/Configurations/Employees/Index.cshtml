@@ -1,0 +1,130 @@
+@{
+    ViewData["Title"] = "Gestione Dipendenti";
+}
+
+@section pageTitle {
+    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-title">
+        <a class="navbar-brand">
+            @ViewData["Title"]
+        </a>
+        <ul class="navbar-nav flex-wrap ms-auto">
+            <li>
+                <button type="button" class="btn btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#newEmployeeModal">
+                    <i class="fa-solid fa-plus"></i>&nbsp;Nuovo dipendente
+                </button>
+            </li>
+        </ul>
+    </nav>
+}
+
+@section pageSubtitle {
+    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-subtitle">
+        <form class="onit-form-search" method="get" autocomplete="off">
+            <div class="row align-items-end">
+                <div class="col-sm-auto onit-form-search-col-auto-2x">
+                    <label for="filter" class="form-label mb-1">Cerca</label>
+                    <div class="input-group onit-input-group-union">
+                        <span class="input-group-text"><i class="fa-solid fa-fw fa-magnifying-glass"></i></span>
+                        <input id="filter" name="filter" class="form-control" placeholder="Nome, cognome o email..." />
+                    </div>
+                </div>
+                <div class="col-sm-auto">
+                    <label for="roleFilter" class="form-label mb-1">Ruolo</label>
+                    <select id="roleFilter" name="role" class="form-select">
+                        <option value="">Tutti</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Dipendente">Dipendente</option>
+                    </select>
+                </div>
+                <div class="col-sm-auto pt-2">
+                    <button class="btn btn-primary" type="submit">Cerca</button>
+                </div>
+            </div>
+        </form>
+    </nav>
+}
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-12 p-0">
+            <table class="table table-hover table-sm table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Nome e Cognome</th>
+                        <th>Email</th>
+                        <th>Ruolo</th>
+                        <th class="text-end">Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Esempi statici da sostituire -->
+                    <tr>
+                        <td class="fw-semibold">Mario Rossi</td>
+                        <td>mario.rossi@azienda.it</td>
+                        <td><span class="badge bg-primary">Admin</span></td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Modifica dipendente">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger" title="Elimina dipendente">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-semibold">Anna Bianchi</td>
+                        <td>anna.bianchi@azienda.it</td>
+                        <td><span class="badge bg-secondary">Dipendente</span></td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Modifica dipendente">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger" title="Elimina dipendente">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modale Nuovo Dipendente -->
+<div class="modal fade" id="newEmployeeModal" tabindex="-1" aria-labelledby="newEmployeeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="newEmployeeModalLabel">Nuovo dipendente</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="employeeFirstName" class="form-label">Nome</label>
+                        <input type="text" id="employeeFirstName" name="FirstName" class="form-control" placeholder="Es. Mario" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="employeeLastName" class="form-label">Cognome</label>
+                        <input type="text" id="employeeLastName" name="LastName" class="form-control" placeholder="Es. Rossi" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="employeeMail" class="form-label">Mail</label>
+                        <input type="email" id="employeeMail" name="Mail" class="form-control" placeholder="nome.cognome@azienda.it" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="employeeRole" class="form-label">Ruolo</label>
+                        <select id="employeeRole" name="Role" class="form-select">
+                            <option value="Dipendente">Dipendente</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annulla</button>
+                    <button type="submit" class="btn btn-primary">Salva dipendente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
