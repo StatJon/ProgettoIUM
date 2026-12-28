@@ -20,12 +20,12 @@ namespace frontend.Areas.Configurations.Employees {
         public string Filter { get; set; }
         public IEnumerable<UserIndexViewModel> Users { get; set; }
 
-        internal void SetUsers(UserIndexDTO usersIndexDTO)
+        internal void SetUsers(UsersIndexDTO usersIndexDTO)
         {
             Users = usersIndexDTO.Users.Select(x => new UserIndexViewModel(x)).ToArray();
             TotalItems = usersIndexDTO.Count;
         }
-        public UserIndexQuery ToUsersIndexQuery()
+        public UsersIndexQuery ToUsersIndexQuery()
         {
             return new UsersIndexQuery
             {
@@ -40,7 +40,7 @@ namespace frontend.Areas.Configurations.Employees {
             };
         }
 
-        public override IActionResult GetRoute() => MVC.Employees.Home.Index(this).GetAwaiter().GetResult();
+        public override IActionResult GetRoute() => MVC.Configurations.Employees.Index();
 
         public string OrderbyUrl<TProperty>(IUrlHelper url, System.Linq.Expressions.Expression<Func<UserIndexViewModel, TProperty>> expression) => base.OrderbyUrl(url, expression);
 
@@ -51,10 +51,10 @@ namespace frontend.Areas.Configurations.Employees {
             public UserIndexViewModel(UsersIndexDTO.User user)
             {
                 Id = user.Id;
-                Mail = user.Mail;
+                //Mail = user.Mail;
                 FirstName = user.FirstName;
                 LastName = user.LastName;
-                Role = user.Role;
+                //Role = user.Role;
             }
 
             public Guid Id { get; set; }
