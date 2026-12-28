@@ -2,9 +2,9 @@
 
 namespace frontend.Areas.Configurations.Reservations
 {
-    public class ReservationsController : Controller
+    public partial class ReservationsController : Controller
     {
-        public IActionResult Index()
+        public virtual IActionResult Index()
         {
             return View();
         }

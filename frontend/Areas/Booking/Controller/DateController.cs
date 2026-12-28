@@ -1,12 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System;
 
-namespace frontend.Areas.Reservations
+namespace frontend.Areas.Booking
 {
-    public class DateController : Controller
+    public partial class DateController : Controller
     {
         [HttpGet]
-        public IActionResult Index(IndexViewModel model )
+        public virtual IActionResult Index(IndexViewModel model )
         {
             // TODO carica
 

@@ -21,11 +21,7 @@ namespace backend.Services.Shared
         public class User
         {
             public Guid Id { get; set; }
-            public string Mail { get; set; }
-            public string Password { get; set; }
-            public string FistName { get; set; }
-            public string LastName { get; set; }
-            public string Role { get; set; }
+            public string Email { get; set; }
         }
     }
 
@@ -44,12 +40,10 @@ namespace backend.Services.Shared
 
         public class User
         {
-        public Guid Id { get; set; }
-        public string Mail { get; set; }
-        public string Password { get; set; }
-        public string FistName { get; set; }
-        public string LastName { get; set; }
-        public string Role { get; set; }
+            public Guid Id { get; set; }
+            public string Email { get; set; }
+            public string FirstName { get; set; }
+            public string LastName { get; set; }
         }
     }
 
@@ -61,16 +55,15 @@ namespace backend.Services.Shared
     public class UserDetailDTO
     {
         public Guid Id { get; set; }
-        public string Mail { get; set; }
-        public string Password { get; set; }
-        public string FistName { get; set; }
+        public string Email { get; set; }
+        public string FirstName { get; set; }
         public string LastName { get; set; }
-        public string Role { get; set; }
+        public string NickName { get; set; }
     }
 
     public class CheckLoginCredentialsQuery
     {
-        public string Mail { get; set; }
+        public string Email { get; set; }
         public string Password { get; set; }
     }
 
@@ -97,7 +90,7 @@ namespace backend.Services.Shared
                 .Select(x => new UsersSelectDTO.User
                 {
                     Id = x.Id,
-                    Mail = x.Mail
+                    Email = x.Email
                 })
                 .ToArrayAsync(),
                 Count = await queryable.CountAsync(),
@@ -126,11 +119,9 @@ namespace backend.Services.Shared
                     .Select(x => new UsersIndexDTO.User
                     {
                         Id = x.Id,
-                        Mail = x.Mail,
-                        Password = x.Password,
+                        Email = x.Email,
                         FirstName = x.FirstName,
-                        LastName = x.LastName,
-                        Role = x.Role,
+                        LastName = x.LastName
                     })
                     .ToArrayAsync(),
                 Count = await queryable.CountAsync()
@@ -149,11 +140,10 @@ namespace backend.Services.Shared
                 .Select(x => new UserDetailDTO
                 {
                     Id = x.Id,
-                    Mail = x.Mail,
-                    Password = x.Password,
+                    Email = x.Email,
                     FirstName = x.FirstName,
                     LastName = x.LastName,
-                    Role = x.Role,
+                    NickName = x.NickName
                 })
                 .FirstOrDefaultAsync();
         }
@@ -167,7 +157,7 @@ namespace backend.Services.Shared
         public async Task<UserDetailDTO> Query(CheckLoginCredentialsQuery qry)
         {
             var user = await _dbContext.Users
-                .Where(x => x.Mail == qry.Mail)
+                .Where(x => x.Email == qry.Email)
                 .FirstOrDefaultAsync();
 
             if (user == null || user.IsMatchWithPassword(qry.Password) == false)
@@ -176,12 +166,12 @@ namespace backend.Services.Shared
             return new UserDetailDTO
             {
                 Id = user.Id,
-                Mail = user.Mail,
-                Password = user.Password,
+                Email = user.Email,
                 FirstName = user.FirstName,
                 LastName = user.LastName,
-                Role = user.Role,
+                NickName = user.NickName
             };
         }
     }
 }
+
