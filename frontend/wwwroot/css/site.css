@@ -125,6 +125,38 @@
   --bs-form-invalid-border-color: #dc3545;
 }
 
+/* Griglia calendario prenotazioni */
+.calendar-grid .slot-cell {
+  height: 48px;
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+.calendar-grid .slot-free {
+  background-color: #ffffff;
+  color: #6c757d;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.calendar-grid .slot-free:hover {
+  background-color: #e9f5ff;
+  color: #0d6efd;
+  font-weight: 500;
+}
+
+.slot-booked {
+  background-color: #cce5ff !important; /* Azzurro slot prenotati */
+  color: #004085 !important;
+  font-weight: 500;
+}
+
+.slot-mine {
+  background-color: #d4edda !important; /* Verde per le proprie prenotazioni */
+  color: #155724 !important;
+  font-weight: 500;
+}
+
 [data-bs-theme=dark] {
   color-scheme: dark;
   --bs-body-color: #dee2e6;

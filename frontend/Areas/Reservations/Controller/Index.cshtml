@@ -1,0 +1,151 @@
+@{
+    ViewData["Title"] = "Calendario Prenotazioni";
+}
+
+@section pageTitle {
+    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-title">
+        <a class="navbar-brand">
+            @ViewData["Title"]
+        </a>
+        <ul class="navbar-nav flex-wrap ms-auto">
+            <li>
+                <button type="button" class="btn btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#newReservationModal">
+                    <i class="fa-solid fa-plus"></i>&nbsp;Nuova prenotazione
+                </button>
+            </li>
+        </ul>  
+    </nav>
+}
+
+@section pageSubtitle {
+    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-subtitle">
+        <form class="onit-form-search" method="get" autocomplete="off">
+            <div class="row align-items-end">
+                <div class="col-sm-auto">
+                    <label for="selectedDate" class="form-label mb-1">Data</label>
+                    <input type="date" id="selectedDate" name="date" class="form-control form-control-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-sm-auto">
+                    <label for="resourceType" class="form-label mb-1">Tipo risorsa</label>
+                    <select id="resourceType" name="type" class="form-select form-select-sm">
+                        <option value="">Tutte</option>
+                        <option value="sala">Sale riunioni</option>
+                        <option value="postazione">Postazioni</option>
+                    </select>
+                </div>
+                <div class="col-sm-auto pt-2">
+                    <button class="btn btn-primary btn-sm" type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>&nbsp;Mostra
+                    </button>
+                </div>
+            </div>
+        </form>
+    </nav>
+}
+
+<div class="container-fluid mt-3">
+    <!-- Legenda -->
+    <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+        <span class="small"><span class="badge bg-light text-dark border">&nbsp;&nbsp;</span> Libero (clicca per prenotare)</span>
+        <span class="small"><span class="badge slot-booked">&nbsp;&nbsp;</span> Prenotato</span>
+        <span class="small"><span class="badge slot-mine">&nbsp;&nbsp;</span> La tua prenotazione</span>
+    </div>
+
+    <!-- Griglia Calendario Slot -->
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm text-center align-middle mb-0 calendar-grid">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="text-start ps-3" style="min-width: 180px;">Risorsa</th>
+                            <th>09:00 - 11:00</th>
+                            <th>11:00 - 13:00</th>
+                            <th>14:00 - 16:00</th>
+                            <th>16:00 - 18:00</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    <!-- Esempio statico da sostituire -->
+                    <tr>
+                            <td class="text-start ps-3 fw-semibold">Sala Riunioni A</td>
+                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Sala Riunioni A" data-slot="09:00 - 11:00">
+                                Libero
+                            </td>
+                            <td class="slot-cell slot-booked">
+                                Mario Rossi
+                            </td>
+                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Sala Riunioni A" data-slot="14:00 - 16:00">
+                                Libero
+                            </td>
+                            <td class="slot-cell slot-mine">
+                                Tu
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-start ps-3 fw-semibold">Postazione 1</td>
+                            <td class="slot-cell slot-booked">
+                                Anna Bianchi
+                            </td>
+                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Postazione 1" data-slot="11:00 - 13:00">
+                                Libero
+                            </td>
+                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Postazione 1" data-slot="14:00 - 16:00">
+                                Libero
+                            </td>
+                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Postazione 1" data-slot="16:00 - 18:00">
+                                Libero
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modale Nuova Prenotazione -->
+<div class="modal fade" id="newReservationModal" tabindex="-1" aria-labelledby="newReservationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="newReservationModalLabel">Nuova prenotazione</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="modalResource" class="form-label">Risorsa</label>
+                        <input type="text" id="modalResource" class="form-control" readonly placeholder="Seleziona uno slot..." />
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalSlot" class="form-label">Fascia oraria</label>
+                        <input type="text" id="modalSlot" class="form-control" readonly placeholder="Seleziona uno slot..." />
+                    </div>
+                    <div class="mb-3">
+                        <label for="modalNotes" class="form-label">Note (opzionale)</label>
+                        <textarea id="modalNotes" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annulla</button>
+                    <button type="submit" class="btn btn-primary">Conferma prenotazione</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Precompila risorsa e fascia oraria nel modale quando si clicca su uno slot libero
+        var modal = document.getElementById('newReservationModal');
+        modal.addEventListener('show.bs.modal', function (event) {
+            var trigger = event.relatedTarget;
+            if (!trigger) return;
+            document.getElementById('modalResource').value = trigger.getAttribute('data-resource') || '';
+            document.getElementById('modalSlot').value = trigger.getAttribute('data-slot') || '';
+        });
+    </script>
+}
