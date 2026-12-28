@@ -2,9 +2,11 @@
 
 namespace frontend.Areas.Configurations.Resources
 {
-    public class ResourcesController : Controller
+    [Area("Configurations")]
+    public partial class ResourcesController : AuthenticatedBaseController
     {
-        public IActionResult Index()
+        [HttpGet]
+        public virtual IActionResult Index()
         {
             return View();
         }
