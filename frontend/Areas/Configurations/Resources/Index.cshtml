@@ -2,127 +2,45 @@
     ViewData["Title"] = "Gestione Risorse";
 }
 
-@section pageTitle {
-    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-title">
-        <a class="navbar-brand">
-            @ViewData["Title"]
-        </a>
-        <ul class="navbar-nav flex-wrap ms-auto">
-            <li>
-                <button type="button" class="btn btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#newResourceModal">
-                    <i class="fa-solid fa-plus"></i>&nbsp;Nuova risorsa
-                </button>
-            </li>
-        </ul>
-    </nav>
-}
+<link rel="stylesheet" href="~/Configurations/Employees/Employees.css" asp-append-version="true" />
 
-@section pageSubtitle {
-    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-subtitle">
-        <form class="onit-form-search" method="get" autocomplete="off">
-            <div class="row align-items-end">
-                <div class="col-sm-auto onit-form-search-col-auto-2x">
-                    <label for="filter" class="form-label mb-1">Cerca</label>
-                    <div class="input-group onit-input-group-union">
-                        <span class="input-group-text"><i class="fa-solid fa-fw fa-magnifying-glass"></i></span>
-                        <input id="filter" name="filter" class="form-control" placeholder="Nome o tipologia..." />
-                    </div>
-                </div>
-                <div class="col-sm-auto">
-                    <label for="typeFilter" class="form-label mb-1">Tipologia</label>
-                    <select id="typeFilter" name="type" class="form-select">
-                        <option value="">Tutte</option>
-                        <option value="sala">Sala riunioni</option>
-                        <option value="postazione">Postazione</option>
-                    </select>
-                </div>
-                <div class="col-sm-auto pt-2">
-                    <button class="btn btn-primary" type="submit">Cerca</button>
-                </div>
-            </div>
-        </form>
-    </nav>
-}
+<div class="container-fluid px-4 py-3 page-header-divider bg-white d-flex justify-content-between align-items-center">
+    <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
+    <button type="button" class="btn btn-brand px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#employeeModal">
+        Aggiungi Risorsa
+    </button>
+</div>
 
+<!--Tabella -->
 <div class="container-fluid mt-3">
     <div class="row">
-        <div class="col-12 p-0">
+        <!--Filtri -->
+        <aside class="col-12 col-md-3 col-lg-2">
+            <h6 class="fw-bold mb-2">Filtra per ruolo</h6>
+            <div class="list-group list-group-flush border rounded">
+                <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
+                    <input class="form-check-input mt-0 role-filter" type="checkbox" value="admin" id="filterAdmin" />
+                    <span>admin</span>
+                </label>
+                <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
+                    <input class="form-check-input mt-0 role-filter" type="checkbox" value="impiegato/a" id="filterImpiegato" />
+                    <span>impiegato/a</span>
+                </label>
+            </div>
+        </aside>
+
+        <div class="col-12 col-md-9 col-lg-10">
             <table class="table table-hover table-sm table-striped align-middle">
                 <thead>
                     <tr>
+                        <th>Id</th>
+                        <th>Tipo</th>
                         <th>Nome</th>
-                        <th>Tipologia</th>
+                        <th>Descrizione</th>
                         <th class="text-end">Azioni</th>
                     </tr>
                 </thead>
-
-                <tbody>
-                    <!-- Esempi statici da sostituire -->
-                    <tr>
-                        <td class="fw-semibold">Sala Riunioni A</td>
-                        <td>Sala riunioni</td>
-                        <td>8 persone</td>
-                        <td><span class="badge bg-success">Attiva</span></td>
-                        <td class="text-end">
-                            <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Modifica risorsa">
-                                <i class="fa-solid fa-pen"></i>
-                            </button>
-                            <button type="button" class="btn btn-sm btn-outline-danger" title="Elimina risorsa">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="fw-semibold">Postazione 1</td>
-                        <td>Postazione</td>
-                        <td>1 persona</td>
-                        <td><span class="badge bg-success">Attiva</span></td>
-                        <td class="text-end">
-                            <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Modifica risorsa">
-                                <i class="fa-solid fa-pen"></i>
-                            </button>
-                            <button type="button" class="btn btn-sm btn-outline-danger" title="Elimina risorsa">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
-                </tbody>
             </table>
-        </div>
-    </div>
-</div>
-
-<!-- Modale Nuova Risorsa -->
-<div class="modal fade" id="newResourceModal" tabindex="-1" aria-labelledby="newResourceModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form method="post">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="newResourceModalLabel">Nuova risorsa</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="resourceName" class="form-label">Nome</label>
-                        <input type="text" id="resourceName" name="Name" class="form-control" placeholder="Es. Sala Riunioni B" required />
-                    </div>
-                    <div class="mb-3">
-                        <label for="resourceType" class="form-label">Tipologia</label>
-                        <select id="resourceType" name="Type" class="form-select">
-                            <option value="sala">Sala riunioni</option>
-                            <option value="postazione">Postazione</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label for="resourceCapacity" class="form-label">Capienza</label>
-                        <input type="number" id="resourceCapacity" name="Capacity" class="form-control" min="1" value="1" />
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annulla</button>
-                    <button type="submit" class="btn btn-primary">Salva risorsa</button>
-                </div>
-            </form>
         </div>
     </div>
 </div>
