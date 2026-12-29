@@ -10,8 +10,27 @@
     <link href="~/node_modules/@@fortawesome/fontawesome-free/css/all.min.css" asp-append-version="true" rel="stylesheet" />
     <link href="~/css/bundle-global.min.css" asp-append-version="true" rel="stylesheet" />
     @RenderSection("styles", false)
+    <style>
+        .bg-brand {
+            background-color: #a87c56 !important;
+        }
+        .btn-brand {
+            background-color: #a87c56 !important;
+            border-color: #a87c56 !important;
+            color: #ffffff !important;
+        }
+    </style>
 </head>
 <body>
+<nav class="navbar navbar-dark bg-brand px-3">
+            <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="/Booking/Date">
+                <i class="fa-regular fa-square-check"></i>
+                <span>PrenotaTutto</span>
+            </a>
+            <a href="#" class="text-white fs-4" title="Profilo">
+                <i class="fa-regular fa-circle-user"></i>
+            </a>
+</nav>
     @RenderSection("googlebody", false)
     @RenderBody()
     <script type="text/javascript">
