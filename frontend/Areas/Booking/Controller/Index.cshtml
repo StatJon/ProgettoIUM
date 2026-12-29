@@ -141,38 +141,6 @@
     </nav>
 }
 
-<!-- Modale Nuova Prenotazione -->
-<div class="modal fade" id="newReservationModal" tabindex="-1" aria-labelledby="newReservationModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form method="post">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="newReservationModalLabel">Nuova prenotazione</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="modalResource" class="form-label">Risorsa</label>
-                        <input type="text" id="modalResource" class="form-control" readonly placeholder="Seleziona uno slot..." />
-                    </div>
-                    <div class="mb-3">
-                        <label for="modalSlot" class="form-label">Fascia oraria</label>
-                        <input type="text" id="modalSlot" class="form-control" readonly placeholder="Seleziona uno slot..." />
-                    </div>
-                    <div class="mb-3">
-                        <label for="modalNotes" class="form-label">Note (opzionale)</label>
-                        <textarea id="modalNotes" class="form-control" rows="2"></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annulla</button>
-                    <button type="submit" class="btn btn-primary">Conferma prenotazione</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
 @section scripts {
     <script>
         var modal = document.getElementById('newReservationModal');
