@@ -1,0 +1,90 @@
+/* Palette principale PrenotaTutto */
+.bg-brand {
+    background-color: #a87c56;
+}
+
+.btn-brand {
+    background-color: #a87c56;
+    border-color: #a87c56;
+    color: #ffffff;
+}
+
+.btn-brand:hover {
+    background-color: #8f6745;
+    border-color: #8f6745;
+    color: #ffffff;
+}
+
+/* Linea divisoria sotto il titolo pagina */
+.page-header-divider {
+    border-bottom: 2px solid #212529;
+}
+
+/* Griglia settimanale del calendario */
+.calendar-week-table {
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.calendar-week-table th {
+    font-weight: 400;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: top;
+}
+
+.calendar-week-table .time-col {
+    width: 64px;
+    font-size: 0.72rem;
+    color: #6c757d;
+    border: none;
+    vertical-align: top;
+    padding-top: 0;
+}
+
+.calendar-week-table .slot-row td:not(.time-col) {
+    height: 54px;
+    border: 1px solid #e9ecef;
+    padding: 2px;
+    vertical-align: top;
+}
+
+/* Colonna del giorno corrente (Thu 25 nel mockup) */
+.calendar-week-table .is-today {
+    background-color: #f0f6ff;
+}
+
+/* Blocco prenotazione stile calendario */
+.booking-event {
+    background-color: #e6f4fb;
+    border-left: 3px solid #1a91da;
+    color: #0b6399;
+    border-radius: 3px;
+    padding: 3px 6px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    text-align: left;
+    height: 100%;
+    cursor: pointer;
+}
+
+.booking-event:hover {
+    background-color: #d4ecfa;
+}
+
+.booking-event .event-time {
+    font-weight: 500;
+}
+
+.booking-event .event-title {
+    font-weight: 600;
+}
+
+/* Slot libero cliccabile */
+.slot-empty {
+    cursor: pointer;
+}
+
+.slot-empty:hover {
+    background-color: #f8f9fa;
+}

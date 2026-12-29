@@ -1,6 +1,122 @@
 @{
     ViewData["Title"] = "Calendario Prenotazioni";
+
+    var today = DateTime.Today;
+    //calcola lunedì
+    int diff = (7 + (today.DayOfWeek - DayOfWeek.Monday)) % 7;
+    var startOfWeek = today.AddDays(-diff);
+
+    //array con giorni della settimana
+    var weekDays = Enumerable.Range(0,7)
+                                .Select(i => startOfWeek.AddDays(i))
+                                .ToList();
+
+    var itCulture = new System.Globalization.CultureInfo("it-IT");
+    var monthTitle = today.ToString("MMMM yyyy", itCulture);
+    monthTitle = char.ToUpper(monthTitle[0]) + monthTitle.Substring(1);
+
+    var hours = new[] { "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18" };
 }
+
+<link rel="stylesheet" href="~/Booking/Controller/Booking.css" asp-append-version="true" /> 
+
+<!-- Prenotazioni e pulsante -->
+<div class="container-fluid px-4 py-3 page-header-divider bg-white d-flex justify-content-between align-items-center">
+    <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
+    <button type="button" class="btn btn-brand px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#newReservationModal">
+        Prenota
+    </button>
+</div>
+
+<!-- Sidebar Filtri e Calendario -->
+<div class="container-fluid px-4 py-3 bg-white">
+    <div class="row g-4">
+        <!-- Colonna filtri -->
+        <aside class="col-12 col-md-3 col-lg-2">
+            <h6 class="fw-bold mb-2">Filtri</h6>
+            <div class="list-group list-group-flush border rounded">
+                <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
+                    <input class="form-check-input mt-0" type="checkbox" value="postazioni" id="filterPostazioni" />
+                    <span>Postazioni</span>
+                </label>
+                <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
+                    <input class="form-check-input mt-0" type="checkbox" value="auto" id="filterAuto" />
+                    <span>Auto</span>
+                </label>
+                <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
+                    <input class="form-check-input mt-0" type="checkbox" value="sale" id="filterSale" />
+                    <span>Sale Riunioni</span>
+                </label>
+            </div>
+        </aside>
+
+        <!-- Colonna destra: Calendario settimanale -->
+        <main class="col-12 col-md-9 col-lg-10">
+            <!-- Barra navigazione mese -->
+            <div class="d-flex align-items-center gap-3 pb-2 mb-3 border-bottom border-dark">
+                <h5 class="fw-bold mb-0">@monthTitle</h5>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Navigazione calendario">
+                    <button type="button" class="btn btn-light border" title="Settimana precedente">
+                        <i class="fa-solid fa-caret-left"></i>
+                    </button>
+                    <button type="button" class="btn btn-light border px-3">Oggi</button>
+                    <button type="button" class="btn btn-light border" title="Settimana successiva">
+                        <i class="fa-solid fa-caret-right"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Griglia ore e giorni -->
+            <div class="table-responsive">
+                <table class="table calendar-week-table mb-0">
+                    <thead>
+                        <tr>
+                            <th class="time-col"></th>
+                            @foreach (var day in weekDays)
+                            {
+                                var isToday = day.Date == today;
+                                <th class="@(isToday ? "is-today" : "")">
+                                    <div class="text-uppercase text-muted" style="font-size: 0.65rem;">
+                                        @day.ToString("ddd", itCulture)
+                                    </div>
+                                    <div class="fs-5">@day.Day</div>
+                                </th>
+                            }
+                            <th class="time-col text-start ps-2">
+                                <div>CET</div>
+                                <div>GMT+1</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var hour in hours)
+                        {
+                            <tr class="slot-row">
+                                <td class="time-col text-end pe-2">@hour</td>
+
+                                @foreach (var day in weekDays)
+                                {
+                                    var isToday = day.Date == today;
+                                    var dayLabel = day.ToString("ddd d MMM", itCulture);
+
+                                    <td class="slot-empty @(isToday ? "is-today" : "")"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#newReservationModal"
+                                        data-day="@dayLabel"
+                                        data-slot="@hour">
+                                    </td>
+                                }
+
+                                <td class="time-col text-start ps-2">@hour</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+        </main> 
+    </div>       
+</div>            
 
 @section pageTitle {
     <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-title">
@@ -16,94 +132,6 @@
         </ul>  
     </nav>
 }
-
-@section pageSubtitle {
-    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-subtitle">
-        <form class="onit-form-search" method="get" autocomplete="off">
-            <div class="row align-items-end">
-                <div class="col-sm-auto">
-                    <label for="selectedDate" class="form-label mb-1">Data</label>
-                    <input type="date" id="selectedDate" name="date" class="form-control form-control-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
-                </div>
-                <div class="col-sm-auto">
-                    <label for="resourceType" class="form-label mb-1">Tipo risorsa</label>
-                    <select id="resourceType" name="type" class="form-select form-select-sm">
-                        <option value="">Tutte</option>
-                        <option value="sala">Sale riunioni</option>
-                        <option value="postazione">Postazioni</option>
-                    </select>
-                </div>
-                <div class="col-sm-auto pt-2">
-                    <button class="btn btn-primary btn-sm" type="submit">
-                        <i class="fa-solid fa-magnifying-glass"></i>&nbsp;Mostra
-                    </button>
-                </div>
-            </div>
-        </form>
-    </nav>
-}
-
-<div class="container-fluid mt-3">
-    <!-- Legenda -->
-    <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
-        <span class="small"><span class="badge bg-light text-dark border">&nbsp;&nbsp;</span> Libero (clicca per prenotare)</span>
-        <span class="small"><span class="badge slot-booked">&nbsp;&nbsp;</span> Prenotato</span>
-        <span class="small"><span class="badge slot-mine">&nbsp;&nbsp;</span> La tua prenotazione</span>
-    </div>
-
-    <!-- Griglia Calendario Slot -->
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-bordered table-sm text-center align-middle mb-0 calendar-grid">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="text-start ps-3" style="min-width: 180px;">Risorsa</th>
-                            <th>09:00 - 11:00</th>
-                            <th>11:00 - 13:00</th>
-                            <th>14:00 - 16:00</th>
-                            <th>16:00 - 18:00</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                    <!-- Esempio statico da sostituire -->
-                    <tr>
-                            <td class="text-start ps-3 fw-semibold">Sala Riunioni A</td>
-                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Sala Riunioni A" data-slot="09:00 - 11:00">
-                                Libero
-                            </td>
-                            <td class="slot-cell slot-booked">
-                                Mario Rossi
-                            </td>
-                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Sala Riunioni A" data-slot="14:00 - 16:00">
-                                Libero
-                            </td>
-                            <td class="slot-cell slot-mine">
-                                Tu
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-start ps-3 fw-semibold">Postazione 1</td>
-                            <td class="slot-cell slot-booked">
-                                Anna Bianchi
-                            </td>
-                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Postazione 1" data-slot="11:00 - 13:00">
-                                Libero
-                            </td>
-                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Postazione 1" data-slot="14:00 - 16:00">
-                                Libero
-                            </td>
-                            <td class="slot-cell slot-free" data-bs-toggle="modal" data-bs-target="#newReservationModal" data-resource="Postazione 1" data-slot="16:00 - 18:00">
-                                Libero
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
 
 <!-- Modale Nuova Prenotazione -->
 <div class="modal fade" id="newReservationModal" tabindex="-1" aria-labelledby="newReservationModalLabel" aria-hidden="true">
@@ -139,12 +167,11 @@
 
 @section scripts {
     <script>
-        // Precompila risorsa e fascia oraria nel modale quando si clicca su uno slot libero
         var modal = document.getElementById('newReservationModal');
         modal.addEventListener('show.bs.modal', function (event) {
             var trigger = event.relatedTarget;
             if (!trigger) return;
-            document.getElementById('modalResource').value = trigger.getAttribute('data-resource') || '';
+            document.getElementById('modalDay').value = trigger.getAttribute('data-day') || '';
             document.getElementById('modalSlot').value = trigger.getAttribute('data-slot') || '';
         });
     </script>

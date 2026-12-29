@@ -157,6 +157,10 @@
   font-weight: 500;
 }
 
+.bg-brand {
+  background-color: #a87c56;
+}
+
 [data-bs-theme=dark] {
   color-scheme: dark;
   --bs-body-color: #dee2e6;

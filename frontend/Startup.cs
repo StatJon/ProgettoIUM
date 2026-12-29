@@ -108,13 +108,15 @@ namespace frontend
             app.UseStaticFiles();
 
             app.UseEndpoints(endpoints =>
-            {
-                // ROUTING PER HUB
-                endpoints.MapHub<TemplateHub>("/templateHub");
+{
+            // ROUTING PER HUB
+            endpoints.MapHub<TemplateHub>("/templateHub");
 
-                endpoints.MapAreaControllerRoute("Example", "Example", "Example/{controller=Users}/{action=Index}/{id?}");
-                endpoints.MapControllerRoute("default", "{controller=Login}/{action=Login}");
-            });
+            endpoints.MapAreaControllerRoute("Booking", "Booking", "Booking/{controller=Date}/{action=Index}/{id?}");
+            endpoints.MapAreaControllerRoute("Configurations", "Configurations", "Configurations/{controller=Employees}/{action=Index}/{id?}");
+            endpoints.MapAreaControllerRoute("Example", "Example", "Example/{controller=Users}/{action=Index}/{id?}");
+            endpoints.MapControllerRoute("default", "{controller=Login}/{action=Login}");
+        });
         }
     }
 
