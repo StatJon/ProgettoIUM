@@ -1,66 +1,130 @@
 @{
-    ViewData["Title"] = "Gestione Prenotazioni";
+    ViewData["Title"] = "Gestione Risorse";
 }
 
-@section pageTitle {
-    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-title">
-        <a class="navbar-brand">
-            @ViewData["Title"]
-        </a>
-    </nav>
-}
+<link rel="stylesheet" href="~/Configurations/Employees/site.css" asp-append-version="true" />
 
-@section pageSubtitle {
-    <nav class="navbar navbar-expand navbar-light flex-wrap onit-page-subtitle">
-        <form class="onit-form-search" method="get" autocomplete="off">
-            <div class="row align-items-end">
-                <div class="col-sm-auto onit-form-search-col-auto-2x">
-                    <label for="filter" class="form-label mb-1">Cerca</label>
-                    <div class="input-group onit-input-group-union">
-                        <span class="input-group-text"><i class="fa-solid fa-fw fa-magnifying-glass"></i></span>
-                        <input id="filter" name="filter" class="form-control" placeholder="Dipendente o risorsa..." />
-                    </div>
-                </div>
-                <div class="col-sm-auto">
-                    <label for="dateFilter" class="form-label mb-1">Data</label>
-                    <input type="date" id="dateFilter" name="date" class="form-control" />
-                </div>
-                <div class="col-sm-auto pt-2">
-                    <button class="btn btn-primary" type="submit">Cerca</button>
-                </div>
-            </div>
-        </form>
-    </nav>
-}
+<div class="container-fluid px-4 py-3 page-header-divider bg-white d-flex justify-content-between align-items-center">
+    <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
+    <button type="button" class="btn btn-brand px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#employeeModal">
+        Prenota
+    </button>
+</div>
 
+<!--Tabella -->
 <div class="container-fluid mt-3">
     <div class="row">
-        <div class="col-12 p-0">
-            <table class="table table-hover table-sm table-striped align-middle">
-                <thead>
-                    <tr>
-                        <th>Data</th>
-                        <th>Fascia Oraria</th>
-                        <th>Risorsa</th>
-                        <th>Dipendente</th>
-                        <th class="text-end">Azioni</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Esempio statico: da sostituire con @foreach quando il backend fornirà i dati -->
-                    <tr>
-                        <td>10/06/2026</td>
-                        <td>09:00 - 11:00</td>
-                        <td>Sala Riunioni A</td>
-                        <td>Mario Rossi</td>
-                        <td class="text-end">
-                            <button type="button" class="btn btn-sm btn-outline-danger" title="Elimina prenotazione">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <!--Filtri -->
+        <aside class="col-12 col-md-3 col-lg-2">
+            <h6 class="fw-bold mb-2">Filtra per ruolo</h6>
+            <div class="list-group list-group-flush border rounded">
+                <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
+                    <input class="form-check-input mt-0 role-filter" type="checkbox" value="admin" id="filterAdmin" />
+                    <span>admin</span>
+                </label>
+                <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
+                    <input class="form-check-input mt-0 role-filter" type="checkbox" value="impiegato/a" id="filterImpiegato" />
+                    <span>impiegato/a</span>
+                </label>
+            </div>
+        </aside>
+
+       <!-- Timeline prenotazioni -->
+       <main class="col-12 col-md-9 col-lg-10">
+            <div class="d-flex align-items-center gap-3 pb-2 mb-3 border-bottom border-dark">
+                <h4 class="fw-bold mb-0">Novembre 2026</h4>
+                <div class="btn-group btn-group-sm" role="group">
+                    <a href="#" class="btn btn-light border"><i class="fa-solid fa-caret-left"></i></a>
+                    <a href="#" class="btn btn-light border px-3">Oggi</a>
+                    <a href="#" class="btn btn-light border"><i class="fa-solid fa-caret-right"></i></a>
+                </div>
+                <button type="button" class="btn btn-brand btn-sm"
+                        data-bs-toggle="offcanvas" data-bs-target="#bookingOffcanvas" title="Nuova prenotazione">
+                    <i class="fa-regular fa-square-plus"></i>
+                </button>
+            </div>
+            <!-- Griglia Timeline -->
+            <div class="table-responsive border rounded">
+                <table class="table table-bordered align-middle mb-0 timeline-table">
+                    <thead class="table-light">
+                        <tr class="text-muted small">
+                            <th class="resource-col fw-normal">Risorsa</th>
+                            <th class="text-center fw-normal">Lun · 11</th>
+                            <th class="text-center fw-normal">Mar · 12</th>
+                            <th class="text-center fw-normal">Mer · 13</th>
+                            <th class="text-center fw-normal">Gio · 14</th>
+                            <th class="text-center fw-normal">Ven · 15</th>
+                            <th class="text-center fw-normal">Sab · 16</th>
+                            <th class="text-center fw-normal">Dom · 17</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Esempio riga 1 -->
+                        <tr>
+                            <td class="resource-col">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-cart-shopping fs-5"></i>
+                                    <div>
+                                        <div class="fw-semibold small">Postazione A01</div>
+                                        <div class="text-muted" style="font-size: 0.72rem;">Edificio A - Piano 2</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <!-- 2 giorni: colspan="2" -->
+                            <td colspan="2" class="p-1">
+                                <div class="booking-pill booking-orange">
+                                    <div class="fw-semibold text-truncate">Gigi Rossi</div>
+                                    <div class="booking-sub">Lun 11, Mar 12</div>
+                                </div>
+                            </td>
+                            <!-- 2 giorni: colspan="2" -->
+                            <td colspan="2" class="p-1">
+                                <div class="booking-pill booking-green">
+                                    <div class="fw-semibold text-truncate">Dashboard: concept</div>
+                                    <div class="booking-sub">16h 30m</div>
+                                </div>
+                            </td>
+                            <!-- 1 giorno -->
+                            <td class="p-1">
+                                <div class="booking-pill booking-cyan">
+                                    <div class="fw-semibold text-truncate">Extension: show...</div>
+                                    <div class="booking-sub">8h 30m</div>
+                                </div>
+                            </td>
+                            <!-- Sab e Dom vuoti -->
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        <!-- Esempio riga 2 -->
+                        <tr>
+                            <td class="resource-col">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-cart-shopping fs-5"></i>
+                                    <div>
+                                        <div class="fw-semibold small">Postazione A02</div>
+                                        <div class="text-muted" style="font-size: 0.72rem;">Edificio A - Piano 2</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td colspan="3" class="p-1">
+                                <div class="booking-pill booking-red">
+                                    <div class="fw-semibold text-truncate">Task detail modal</div>
+                                    <div class="booking-sub">6h 30m</div>
+                                </div>
+                            </td>
+                            <td colspan="2" class="p-1">
+                                <div class="booking-pill booking-green">
+                                    <div class="fw-semibold text-truncate">Dashboard: concept</div>
+                                    <div class="booking-sub">6h 30m</div>
+                                </div>
+                            </td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+       </main>
     </div>
 </div>

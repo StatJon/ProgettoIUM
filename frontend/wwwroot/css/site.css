@@ -263,6 +263,35 @@
   background-color: #f8f9fa;
 }
 
+/* timeline gestione prenotazioni */
+   .timeline-table {
+    table-layout: fixed;
+    min-width: 900px;
+}
+
+.timeline-table .resource-col {
+    width: 210px;
+    background-color: #ffffff;
+}
+
+.booking-pill {
+    border-radius: 4px;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.78rem;
+    line-height: 1.25;
+}
+
+.booking-sub {
+    font-size: 0.68rem;
+    opacity: 0.75;
+}
+
+.booking-orange { background-color: #ffe8c8; color: #3d2c1e; }
+.booking-green  { background-color: #c7f2d0; color: #1b3d24; }
+.booking-cyan   { background-color: #c4f1f4; color: #123e42; }
+.booking-red    { background-color: #ffd8dc; color: #4a1c22; }
+.booking-blue   { background-color: #cfe2ff; color: #183153; }
+
 /* Griglia calendario prenotazioni */
 .calendar-grid .slot-cell {
   height: 48px;
