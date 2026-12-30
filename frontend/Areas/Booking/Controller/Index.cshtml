@@ -155,7 +155,110 @@
                     </h2>
                     <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                     <div class="accordion-body">
-                        <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+                        <!-- Timeline prenotazioni -->
+       <main class="col-12 col-md-9 col-lg-10">
+            <div class="d-flex align-items-center gap-3 pb-2 mb-3 border-bottom border-dark">
+                <h4 class="fw-bold mb-0">@monthTitle</h4>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Navigazione calendario">
+                    <a href="?date=@prevWeek" class="btn btn-light border" title="Settimana precedente">
+                        <i class="fa-solid fa-caret-left"></i>
+                    </a>
+                    <a href="?date=@today.ToString("yyyy-MM-dd")" class="btn btn-light border px-3">Oggi</a>
+                    <a href="?date=@nextWeek" class="btn btn-light border" title="Settimana successiva">
+                        <i class="fa-solid fa-caret-right"></i>
+                    </a>
+                </div>
+                <button type="button" class="btn btn-brand btn-sm"
+                        data-bs-toggle="offcanvas" data-bs-target="#bookingOffcanvas" title="Nuova prenotazione">
+                    <i class="fa-regular fa-square-plus"></i>
+                </button>
+            </div>
+                        <!-- Griglia Timeline -->
+                        <div class="table-responsive border rounded">
+                            <table class="table table-bordered align-middle mb-0 timeline-table">
+                                <thead class="table-light">
+                                    <tr class="text-muted small">
+                                        <th class="resource-col fw-normal">Risorsa</th>
+                                        @foreach (var day in weekDays)
+                                        {
+                                            var isToday = day.Date == today;
+                                            var dayName = day.ToString("ddd", itCulture);
+                                            dayName = char.ToUpper(dayName[0]) + dayName.Substring(1);
+
+                                            <th class="text-center fw-normal @(isToday ? "is-today fw-bold text-primary" : "")">
+                                                @dayName · @day.Day
+                                            </th>
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Esempio riga 1 -->
+                                    <tr>
+                                        <td class="resource-col">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="fa-solid fa-cart-shopping fs-5"></i>
+                                                <div>
+                                                    <div class="fw-semibold small">Postazione A01</div>
+                                                    <div class="text-muted" style="font-size: 0.72rem;">Edificio A - Piano 2</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <!-- 2 giorni: colspan="2" -->
+                                        <td colspan="2" class="p-1">
+                                            <div class="booking-pill booking-orange">
+                                                <div class="fw-semibold text-truncate">Gigi Rossi</div>
+                                                <div class="booking-sub">Lun 11, Mar 12</div>
+                                            </div>
+                                        </td>
+                                        <!-- 2 giorni: colspan="2" -->
+                                        <td colspan="2" class="p-1">
+                                            <div class="booking-pill booking-green">
+                                                <div class="fw-semibold text-truncate">Dashboard: concept</div>
+                                                <div class="booking-sub">16h 30m</div>
+                                            </div>
+                                        </td>
+                                        <!-- 1 giorno -->
+                                        <td class="p-1">
+                                            <div class="booking-pill booking-cyan">
+                                                <div class="fw-semibold text-truncate">Extension: show...</div>
+                                                <div class="booking-sub">8h 30m</div>
+                                            </div>
+                                        </td>
+                                        <!-- Sab e Dom vuoti -->
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- Esempio riga 2 -->
+                                    <tr>
+                                        <td class="resource-col">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="fa-solid fa-cart-shopping fs-5"></i>
+                                                <div>
+                                                    <div class="fw-semibold small">Postazione A02</div>
+                                                    <div class="text-muted" style="font-size: 0.72rem;">Edificio A - Piano 2</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td colspan="3" class="p-1">
+                                            <div class="booking-pill booking-red">
+                                                <div class="fw-semibold text-truncate">Task detail modal</div>
+                                                <div class="booking-sub">6h 30m</div>
+                                            </div>
+                                        </td>
+                                        <td colspan="2" class="p-1">
+                                            <div class="booking-pill booking-green">
+                                                <div class="fw-semibold text-truncate">Dashboard: concept</div>
+                                                <div class="booking-sub">6h 30m</div>
+                                            </div>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                </main>
                     </div>
                     </div>
                 </div>
@@ -169,9 +272,9 @@
                     <div class="accordion-body">
                         <form>
                             <div class="form-group row">
-                                <label for="colFormLabel" class="col-sm-2 col-form-label">Email</label>
+                                <label for="colFormLabel" class="col-sm-2 col-form-label">Riassunto cose inserite</label>
                                 <div class="col-sm-10">
-                                <input type="email" class="form-control" id="colFormLabel" placeholder="col-form-label">
+                                <input type="Riassunto" class="form-control" id="colFormLabel" placeholder="col-form-label">
                                 </div>
                             </div>
                         </form>

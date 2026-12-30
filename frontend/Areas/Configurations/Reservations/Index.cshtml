@@ -1,5 +1,32 @@
 @{
     ViewData["Title"] = "Gestione Risorse";
+
+    var today = DateTime.Today;
+
+    // Se nell'URL c'è ?date=2026-12-22 usa quella, altrimenti usa oggi
+    var dateQuery = Context.Request.Query["date"].ToString();
+    var referenceDate = DateTime.TryParse(dateQuery, out var parsedDate)
+        ? parsedDate.Date
+        : today;
+
+    // Calcola il lunedì della settimana 
+    int diff = (7 + (referenceDate.DayOfWeek - DayOfWeek.Monday)) % 7;
+    var startOfWeek = referenceDate.AddDays(-diff);
+
+    // Date per i bottoni avanti e indietro
+    var prevWeek = startOfWeek.AddDays(-7).ToString("yyyy-MM-dd");
+    var nextWeek = startOfWeek.AddDays(7).ToString("yyyy-MM-dd");
+
+    // Array con i giorni della settimana
+    var weekDays = Enumerable.Range(0, 7)
+                             .Select(i => startOfWeek.AddDays(i))
+                             .ToList();
+
+    var itCulture = new System.Globalization.CultureInfo("it-IT");
+    var monthTitle = startOfWeek.ToString("MMMM yyyy", itCulture);
+    monthTitle = char.ToUpper(monthTitle[0]) + monthTitle.Substring(1);
+
+    var hours = new[] { "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18" };
 }
 
 <link rel="stylesheet" href="~/Configurations/Employees/site.css" asp-append-version="true" />
@@ -32,11 +59,15 @@
        <!-- Timeline prenotazioni -->
        <main class="col-12 col-md-9 col-lg-10">
             <div class="d-flex align-items-center gap-3 pb-2 mb-3 border-bottom border-dark">
-                <h4 class="fw-bold mb-0">Novembre 2026</h4>
-                <div class="btn-group btn-group-sm" role="group">
-                    <a href="#" class="btn btn-light border"><i class="fa-solid fa-caret-left"></i></a>
-                    <a href="#" class="btn btn-light border px-3">Oggi</a>
-                    <a href="#" class="btn btn-light border"><i class="fa-solid fa-caret-right"></i></a>
+                <h4 class="fw-bold mb-0">@monthTitle</h4>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Navigazione calendario">
+                    <a href="?date=@prevWeek" class="btn btn-light border" title="Settimana precedente">
+                        <i class="fa-solid fa-caret-left"></i>
+                    </a>
+                    <a href="?date=@today.ToString("yyyy-MM-dd")" class="btn btn-light border px-3">Oggi</a>
+                    <a href="?date=@nextWeek" class="btn btn-light border" title="Settimana successiva">
+                        <i class="fa-solid fa-caret-right"></i>
+                    </a>
                 </div>
                 <button type="button" class="btn btn-brand btn-sm"
                         data-bs-toggle="offcanvas" data-bs-target="#bookingOffcanvas" title="Nuova prenotazione">
@@ -49,13 +80,16 @@
                     <thead class="table-light">
                         <tr class="text-muted small">
                             <th class="resource-col fw-normal">Risorsa</th>
-                            <th class="text-center fw-normal">Lun · 11</th>
-                            <th class="text-center fw-normal">Mar · 12</th>
-                            <th class="text-center fw-normal">Mer · 13</th>
-                            <th class="text-center fw-normal">Gio · 14</th>
-                            <th class="text-center fw-normal">Ven · 15</th>
-                            <th class="text-center fw-normal">Sab · 16</th>
-                            <th class="text-center fw-normal">Dom · 17</th>
+                            @foreach (var day in weekDays)
+                            {
+                                var isToday = day.Date == today;
+                                var dayName = day.ToString("ddd", itCulture);
+                                dayName = char.ToUpper(dayName[0]) + dayName.Substring(1);
+
+                                <th class="text-center fw-normal @(isToday ? "is-today fw-bold text-primary" : "")">
+                                    @dayName · @day.Day
+                                </th>
+                            }
                         </tr>
                     </thead>
                     <tbody>
