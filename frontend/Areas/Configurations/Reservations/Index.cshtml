@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Gestione Risorse";
+    ViewData["Title"] = "Gestione Prenotazioni";
 
     var today = DateTime.Today;
 
@@ -33,9 +33,13 @@
 
 <div class="container-fluid px-4 py-3 page-header-divider bg-white d-flex justify-content-between align-items-center">
     <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
-    <button type="button" class="btn btn-brand px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#employeeModal">
-        Prenota
-    </button>
+    <button type="button"
+        class="btn btn-brand"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#bookingOffcanvas"
+        aria-controls="bookingOffcanvas">
+    <i class="fa-solid fa-plus"></i>&nbsp;Prenota
+</button>
 </div>
 
 <!--Tabella -->
@@ -43,15 +47,19 @@
     <div class="row">
         <!--Filtri -->
         <aside class="col-12 col-md-3 col-lg-2">
-            <h6 class="fw-bold mb-2">Filtra per ruolo</h6>
+            <h6 class="fw-bold mb-2">Filtra per tipo</h6>
             <div class="list-group list-group-flush border rounded">
                 <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
-                    <input class="form-check-input mt-0 role-filter" type="checkbox" value="admin" id="filterAdmin" />
-                    <span>admin</span>
+                    <input class="form-check-input mt-0 role-filter" type="checkbox" value="postazioni" id="filterPostazioni" />
+                    <span>Postazioni</span>
                 </label>
                 <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
-                    <input class="form-check-input mt-0 role-filter" type="checkbox" value="impiegato/a" id="filterImpiegato" />
-                    <span>impiegato/a</span>
+                    <input class="form-check-input mt-0 role-filter" type="checkbox" value="auto" id="filterAuto" />
+                    <span>Auto</span>
+                </label>
+                <label class="list-group-item d-flex align-items-center gap-2 py-2 small">
+                    <input class="form-check-input mt-0 role-filter" type="checkbox" value="sale riunioni" id="filterSaleRiunioni" />
+                    <span>Sale Riunioni</span>
                 </label>
             </div>
         </aside>
@@ -69,10 +77,6 @@
                         <i class="fa-solid fa-caret-right"></i>
                     </a>
                 </div>
-                <button type="button" class="btn btn-brand btn-sm"
-                        data-bs-toggle="offcanvas" data-bs-target="#bookingOffcanvas" title="Nuova prenotazione">
-                    <i class="fa-regular fa-square-plus"></i>
-                </button>
             </div>
             <!-- Griglia Timeline -->
             <div class="table-responsive border rounded">
@@ -161,4 +165,165 @@
             </div>
        </main>
     </div>
+
+     <!--offcanvas -->
+    <div class="offcanvas offcanvas-start w-75" tabindex="-1" id="bookingOffcanvas" aria-labelledby="offcanvasLabel">
+        <div class="offcanvas-header bg-brand text-white px-4">
+            <h5 class="offcanvas-title align-items-center gap-2" id="offcanvasLabel">PrenotaTutto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <!--Accordion con i 3 step (1. Categoria, 2. Seleziona risorsa ed orario, 3. Conferma) -->
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        Categoria
+                    </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <select class="form-select" aria-label="Select">
+                            <option selected>Seleziona la categoria del servizio che si desidera prenotare</option>
+                            <option value="1">Postazione Ufficio</option>
+                            <option value="2">Sala Riunioni</option>
+                            <option value="3">Automobile</option>
+                        </select>
+                    </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        Seleziona risorsa, orario e utente
+                    </button>
+                    </h2>
+                    
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <!-- Timeline prenotazioni -->
+       <main class="col-12 col-md-9 col-lg-10">
+            <div class="d-flex align-items-center gap-3 pb-2 mb-3 border-bottom border-dark">
+                <h4 class="fw-bold mb-0">@monthTitle</h4>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Navigazione calendario">
+                    <a href="?date=@prevWeek" class="btn btn-light border" title="Settimana precedente">
+                        <i class="fa-solid fa-caret-left"></i>
+                    </a>
+                    <a href="?date=@today.ToString("yyyy-MM-dd")" class="btn btn-light border px-3">Oggi</a>
+                    <a href="?date=@nextWeek" class="btn btn-light border" title="Settimana successiva">
+                        <i class="fa-solid fa-caret-right"></i>
+                    </a>
+                </div>
+            </div>
+                        <!-- Griglia Timeline -->
+                        <div class="table-responsive border rounded">
+                            <table class="table table-bordered align-middle mb-0 timeline-table">
+                                <thead class="table-light">
+                                    <tr class="text-muted small">
+                                        <th class="resource-col fw-normal">Risorsa</th>
+                                        @foreach (var day in weekDays)
+                                        {
+                                            var isToday = day.Date == today;
+                                            var dayName = day.ToString("ddd", itCulture);
+                                            dayName = char.ToUpper(dayName[0]) + dayName.Substring(1);
+
+                                            <th class="text-center fw-normal @(isToday ? "is-today fw-bold text-primary" : "")">
+                                                @dayName · @day.Day
+                                            </th>
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Esempio riga 1 -->
+                                    <tr>
+                                        <td class="resource-col">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="fa-solid fa-cart-shopping fs-5"></i>
+                                                <div>
+                                                    <div class="fw-semibold small">Postazione A01</div>
+                                                    <div class="text-muted" style="font-size: 0.72rem;">Edificio A - Piano 2</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <!-- 2 giorni: colspan="2" -->
+                                        <td colspan="2" class="p-1">
+                                            <div class="booking-pill booking-orange">
+                                                <div class="fw-semibold text-truncate">Gigi Rossi</div>
+                                                <div class="booking-sub">Lun 11, Mar 12</div>
+                                            </div>
+                                        </td>
+                                        <!-- 2 giorni: colspan="2" -->
+                                        <td colspan="2" class="p-1">
+                                            <div class="booking-pill booking-green">
+                                                <div class="fw-semibold text-truncate">Dashboard: concept</div>
+                                                <div class="booking-sub">16h 30m</div>
+                                            </div>
+                                        </td>
+                                        <!-- 1 giorno -->
+                                        <td class="p-1">
+                                            <div class="booking-pill booking-cyan">
+                                                <div class="fw-semibold text-truncate">Extension: show...</div>
+                                                <div class="booking-sub">8h 30m</div>
+                                            </div>
+                                        </td>
+                                        <!-- Sab e Dom vuoti -->
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <!-- Esempio riga 2 -->
+                                    <tr>
+                                        <td class="resource-col">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="fa-solid fa-cart-shopping fs-5"></i>
+                                                <div>
+                                                    <div class="fw-semibold small">Postazione A02</div>
+                                                    <div class="text-muted" style="font-size: 0.72rem;">Edificio A - Piano 2</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td colspan="3" class="p-1">
+                                            <div class="booking-pill booking-red">
+                                                <div class="fw-semibold text-truncate">Task detail modal</div>
+                                                <div class="booking-sub">6h 30m</div>
+                                            </div>
+                                        </td>
+                                        <td colspan="2" class="p-1">
+                                            <div class="booking-pill booking-green">
+                                                <div class="fw-semibold text-truncate">Dashboard: concept</div>
+                                                <div class="booking-sub">6h 30m</div>
+                                            </div>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                </main>
+                    </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        Conferma
+                    </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <form>
+                            <div class="form-group row">
+                                <label for="colFormLabel" class="col-sm-2 col-form-label">Riassunto cose inserite</label>
+                                <div class="col-sm-10">
+                                <input type="Riassunto" class="form-control" id="colFormLabel" placeholder="col-form-label">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    </div>
+                </div>
+                </div>
+        </div>
+    </div>  
 </div>
